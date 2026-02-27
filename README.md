@@ -44,3 +44,24 @@ python app.py
 ```bash
 python test.py [--fps 8] [--no-rain]
 ```
+
+## 离线与部署说明
+
+### 如何发布到 GitHub
+1. 创建远程仓库：`first_login`。
+2. 配置当前仓库指向 GitHub 远程端：
+   ```bash
+   git remote add origin https://github.com/USERNAME/first_login.git
+   git branch -M main
+   git push -u origin main
+   ```
+
+### 自动化部署配置 (Render PaaS)
+本项目已预置基于 GitHub Actions 的构建验证流程。要想进一步部署到免费环境：
+1. 注册/登录 [Render.com](https://render.com)。
+2. 选择 **New Web Service**，绑定本 GitHub 仓库 `first_login`。
+3. 运行环境选择 `Python`。
+4. **Build Command**: `pip install -r requirements.txt` (或者考虑使用 `gunicorn`，需要将其加入依赖中)。
+5. **Start Command**: `gunicorn app:app`
+6. 在 Render 获取应用专属的 URL 即可公网访问！
+7. 为了进一步自动化发布，可以在 Render 侧获取此 Web Service 的 `Deploy Hook`（一串带有 token 的 URL），进入 GitHub 仓库依次点击 `Settings` -> `Secrets and variables` -> `Actions`，添加一个名为 `RENDER_DEPLOY_HOOK` 的 Repository Secret，值为刚才获取的 URL 链接。提交代码时，就会自动触发部署。

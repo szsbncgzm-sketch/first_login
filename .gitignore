@@ -24,3 +24,7 @@ desktop.ini
 dist/
 build/
 *.egg-info/
+
+# Local databases and env vars
+*.db
+.env
