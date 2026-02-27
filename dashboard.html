@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">🚀 Dashboard</div>
+        <div class="nav-user">
+            <span id="userPhone" class="user-phone"></span>
+            <button id="logoutBtn" class="logout-btn">登出</button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="welcome-card">
+            <div class="welcome-icon">👋</div>
+            <h1>欢迎回来</h1>
+            <p id="welcomeText" class="welcome-text">加载中...</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="loginCount">1</div>
+                    <div class="stat-label">登录次数</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="joinDate">—</div>
+                    <div class="stat-label">注册日期</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔒</div>
+                <div class="stat-info">
+                    <div class="stat-value">安全</div>
+                    <div class="stat-label">账号状态</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <h2>账号信息</h2>
+            <div class="info-row">
+                <span class="info-label">手机号</span>
+                <span class="info-value" id="infoPhone">—</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">用户 ID</span>
+                <span class="info-value" id="infoId">—</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">注册时间</span>
+                <span class="info-value" id="infoCreated">—</span>
+            </div>
+        </div>
+    </main>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>
